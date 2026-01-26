@@ -1,0 +1,64 @@
+{
+    "name": "ROS 2 Development Container",
+    "privileged": true,
+    "remoteUser": "${localEnv:USER}",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "args": {
+            "USERNAME": "${localEnv:USER}",
+            "USER_UID": "${localEnv:USER_ID}",
+            "USER_GID": "${localEnv:GROUP_ID}",
+            "PROJECTS_DIR": "${localEnv:PROJECTS_DIR}",
+            "PROJECT_NAME": "${localEnv:PROJECT_NAME}",
+            "DOCKER_OWNER": "${localEnv:DOCKER_OWNER}",
+            "DOCKER_PREFIX": "${localEnv:DOCKER_PREFIX}",
+            "ROS_DISTRO": "${localEnv:ROS_DISTRO}",
+            "GZ_VERSION": "${localEnv:GZ_VERSION}"
+        }
+    },
+    "workspaceFolder": "${localWorkspaceFolder}",
+    "workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind",
+    "customizations": {
+        "vscode": {
+            "extensions":[
+                "ms-vscode.cpptools",
+                "ms-vscode.cpptools-themes",
+                "ms-vscode.cmake-tools",
+                "ms-vscode.cpptools-extension-pack",
+                "ms-vscode.makefile-tools",
+                "ms-azuretools.vscode-docker",
+                "ms-python.python",
+                "saoudrizwan.claude-dev", // DO_NOT_RELEASE_THIS_LINE
+                "xaver.clang-format"
+            ]
+        }
+    },
+    "containerEnv": {
+        "DISPLAY": "unix:0",
+        "ROS_AUTOMATIC_DISCOVERY_RANGE": "LOCALHOST",
+        "ROS_DOMAIN_ID": "42"
+    },
+    "runArgs": [
+        "--net=host",
+        "--pid=host",
+        "--ipc=host",
+        "--hostname=${localEnv:DOCKER_PREFIX}",
+        "--add-host=${localEnv:DOCKER_PREFIX}:127.0.0.1",
+        "--name=${localWorkspaceFolderBasename}",
+        "-e", "DISPLAY=${env:DISPLAY}"
+    ],
+    "mounts": [
+       "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind,consistency=cached",
+       "source=/dev/dri,target=/dev/dri,type=bind,consistency=cached",
+       "source=${localWorkspaceFolder}/.devcontainer/bash_history,target=${localEnv:HOME}/.bash_history,type=bind",
+       "source=${localWorkspaceFolder}/.devcontainer/vscode-server,target=${localEnv:HOME}/.vscode-server,type=bind", // DO_NOT_RELEASE_THIS_LINE
+       "source=${localEnv:HOME}/.ssh,target=${localEnv:HOME}/.ssh,type=bind" // beware on systems in which home directory is not same as ubuntu default (TILab!)
+    ],
+    "initializeCommand": [
+        "sh",
+        "-c",
+        "if [ ! -d ${localWorkspaceFolder}/.devcontainer/vscode-server ]; then mkdir -p ${localWorkspaceFolder}/.devcontainer/vscode-server; fi",  // DO_NOT_RELEASE_THIS_LINE
+        "if [ ! -f ${localWorkspaceFolder}/.devcontainer/bash_history ]; then touch ${localWorkspaceFolder}/.devcontainer/bash_history; fi"
+    ],
+    "postCreateCommand": "printf '\n   ****   Welcome to your ${localWorkspaceFolderBasename} container   ****\n\n\n'"
+}

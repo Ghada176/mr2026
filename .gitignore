@@ -1,0 +1,9 @@
+build
+install
+jupyter-notebooks
+log
+*.bak
+ws*
+.env.local
+core.*
+README.pdf
