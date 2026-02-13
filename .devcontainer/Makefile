@@ -6,7 +6,7 @@ $(if $(ROS_DISTRO),,$(error The environment variable ROS_DISTRO is not set!))
 $(if $(GZ_VERSION),,$(error The environment variable GZ_VERSION is not set!))
 
 
-PROJECT_DIR = $(shell pwd)
+PROJECT_ROOT = $(shell pwd)
 SHELL = /usr/bin/env bash
 DOCKER_IMAGE_BASE=$(DOCKER_PREFIX)-$(ROS_DISTRO)
 
@@ -21,7 +21,8 @@ help:
 	@echo "   make containers - lists containers nicly formated"
 	@echo "   make remove     - removes project related containers"
 	@echo "   make rmi        - removes project related images"
-	@echo "   make push       - pushes the base container to dockerhub"
+	@echo "   make push       - pushes the base container to the container registry"
+	@echo "   make pull       - pull the base container form the container registry"
 	@echo ""
 	@echo "   more"
 	@echo ""
@@ -34,7 +35,7 @@ help:
 
 
 attach:
-	@docker exec -it -e TERM=xterm-256color -w $(PROJECT_DIR) $(PROJECT_NAME) bash
+	@docker exec -it -e TERM=xterm-256color -w $(PROJECT_ROOT) $(PROJECT_NAME) bash
 
 base:
 	@docker build --rm -t ${DOCKER_OWNER}/${DOCKER_IMAGE_BASE}  -f Dockerfile-base  --build-arg GZ_VERSION=${GZ_VERSION} --build-arg ROS_DISTRO=${ROS_DISTRO} .
@@ -43,6 +44,9 @@ base-no-cache:
 	@docker build --no-cache --rm -t ${DOCKER_OWNER}/${DOCKER_IMAGE_BASE}  -f Dockerfile-base  --build-arg GZ_VERSION=${GZ_VERSION} --build-arg ROS_DISTRO=${ROS_DISTRO} .
 
 push:
+	@docker push $(DOCKER_OWNER)/$(DOCKER_IMAGE_BASE)
+
+pull:
 	@docker push $(DOCKER_OWNER)/$(DOCKER_IMAGE_BASE)
 
 containers:

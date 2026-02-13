@@ -2,16 +2,16 @@
 if [ ! -f $PWD/.env.local ]; then
     PROJECTS_DIR=$(dirname "$PWD")
     PROJECT_NAME=$(basename "$PWD")
-    DOCKER_REGISTRY=registry.it.tuwien.ac.at/lva-iimr/ws2025/root-iimr
+    DOCKER_REGISTRY=registry.it.tuwien.ac.at/lva-mr/2026/root-mr
     touch .env.local
     echo "An '.env.local' did not exist and will be created."
     echo "export ROS_DISTRO=jazzy                         # defines your ROS distro" >> .env.local
     echo "export GZ_VERSION=harmonic                      # defines your GAZEBO version" >> .env.local
     echo "export PROJECT_NAME=$PROJECT_NAME               # defines your project name" >> .env.local
-    echo "export PROJECT_DIR=$PWD                         # defines your project root" >> .env.local
     echo "export PROJECTS_DIR=$PROJECTS_DIR               # defines your project folder" >> .env.local
+    echo "export PROJECT_ROOT=$PWD                        # defines your project root" >> .env.local
     echo "export DOCKER_OWNER=$DOCKER_REGISTRY            # used to name docker owner and defines registry" >> .env.local
-    echo "export DOCKER_PREFIX=iimr2025                   # used to name docker images" >> .env.local
+    echo "export DOCKER_PREFIX=mr2026                     # used to name docker images" >> .env.local
     echo 'export USER_ID=$(id -u)                         # user id' >> .env.local
     echo 'export GROUP_ID=$(id -g)                        # group id' >> .env.local
     echo "export ROS_DOMAIN_ID=0                          # Can be used to avoid interference"  >> .env.local
@@ -44,6 +44,6 @@ source_ws () {
 
 echo "** ROS2 $ROS_DISTRO initialized with GazeboSim $GZ_VERSION**"
 source_ws /opt/ros/$ROS_DISTRO/setup.bash
-source_ws ${PROJECT_DIR}/ws00/install/setup.bash
-source_ws ${PROJECT_DIR}/ws01/install/setup.bash
-source_ws ${PROJECT_DIR}/ws02/install/setup.bash
+source_ws ${PROJECT_ROOT}/ws00/install/setup.bash
+source_ws ${PROJECT_ROOT}/ws01/install/setup.bash
+source_ws ${PROJECT_ROOT}/ws02/install/setup.bash

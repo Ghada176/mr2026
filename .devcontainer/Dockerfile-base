@@ -19,27 +19,10 @@ RUN apt-get install -y  \
        iputils-ping     \
        libncurses-dev   \
        clang-format     \
-       keychain         
+       keychain         \
+       geany            \
+       meld 
 
-# dependencies for stage and stage_ros2
-RUN apt-get install -y git  \
-      g++ \
-      libjpeg8-dev \
-      libpng-dev \
-      libglu1-mesa-dev \
-      libltdl-dev \
-      libfltk1.3-dev
-
-# dependencies for geographiclib
-RUN apt-get install -y \
-      geographiclib-tools \
-      libgeographiclib-dev
-
- #  GUI tools
-RUN apt-get install  -y \
-      geany \
-      meld 
-      
 # install some ros pgks
 RUN apt-get install  -y \
       ros-${ROS_DISTRO}-rviz2 \
@@ -50,55 +33,12 @@ RUN apt-get install  -y \
       ros-${ROS_DISTRO}-ament-cmake-uncrustify \ 
       ros-${ROS_DISTRO}-ament-cmake-vendor-package \ 
       ros-${ROS_DISTRO}-ament-cmake-xmllint \
+      ros-${ROS_DISTRO}-ament-cmake-google-benchmark \
       ros-${ROS_DISTRO}-ament-cppcheck \
       ros-${ROS_DISTRO}-ament-cpplint \ 
-      ros-${ROS_DISTRO}-ament-cmake-google-benchmark \
-      ros-${ROS_DISTRO}-launch-testing-ament-cmake \
-      ros-${ROS_DISTRO}-geographic-msgs \
-      ros-${ROS_DISTRO}-laser-filters \
-      ros-${ROS_DISTRO}-navigation2 \
-      ros-${ROS_DISTRO}-rmw-cyclonedds-cpp \
-      ros-${ROS_DISTRO}-angles \
-      ros-${ROS_DISTRO}-slam-toolbox \
-      ros-${ROS_DISTRO}-teleop-tools \
-      ros-${ROS_DISTRO}-teleop-tools \
-      ros-${ROS_DISTRO}-teleop-twist-joy \
-      ros-${ROS_DISTRO}-tf-transformations \
-      ros-${ROS_DISTRO}-tf2-tools \
-      ros-${ROS_DISTRO}-joint-state-publisher \
-      ros-${ROS_DISTRO}-xacro \
-      ros-${ROS_DISTRO}-rqt-gui \
-      ros-${ROS_DISTRO}-rqt-common-plugins \
-      ros-${ROS_DISTRO}-rqt-tf-tree \
-      ros-${ROS_DISTRO}-odom-to-tf-ros2 \
-      ros-${ROS_DISTRO}-joy-linux \
-      ros-${ROS_DISTRO}-teleop-twist-joy \
-      ros-${ROS_DISTRO}-joint-state-publisher-gui \
-      ros-${ROS_DISTRO}-image-transport-plugins \
-      ros-${ROS_DISTRO}-image-view \
-      ros-${ROS_DISTRO}-generate-parameter-library \
-      ros-${ROS_DISTRO}-data-tamer-cpp \
-      ros-${ROS_DISTRO}-turtlesim
+      ros-${ROS_DISTRO}-launch-testing-ament-cmake
 
 
-# install gazbeo
-RUN sudo curl https://packages.osrfoundation.org/gazebo.gpg --output /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg && \
-      echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] https://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/gazebo-stable.list > /dev/null  && \
-      sudo apt-get update  && \
-      sudo apt-get install -y gz-${GZ_VERSION} ros-${ROS_DISTRO}-ros-gz
-
-# install python pip
-RUN apt-get install -y \
-      python3-pip \
-      python3-colcon-common-extensions
-
-# install for plotjuggler
-RUN apt-get install -y \
-      libqt5svg5-dev  \
-      libqt5websockets5-dev  \
-      libqt5x11extras5-dev  \
-      binutils-dev  \
-      liblua5.1-0-dev
 
 # clean up apt cache
 RUN rm -rf /var/lib/apt/lists/*

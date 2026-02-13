@@ -51,14 +51,13 @@
        "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind,consistency=cached",
        "source=/dev/dri,target=/dev/dri,type=bind,consistency=cached",
        "source=${localWorkspaceFolder}/.devcontainer/bash_history,target=${localEnv:HOME}/.bash_history,type=bind",
-       "source=${localWorkspaceFolder}/.devcontainer/vscode-server,target=${localEnv:HOME}/.vscode-server,type=bind", // DO_NOT_RELEASE_THIS_LINE
+       "source=${localWorkspaceFolder}/.devcontainer/vscode-server,target=${localEnv:HOME}/.vscode-server,type=bind", 
        "source=${localEnv:HOME}/.ssh,target=${localEnv:HOME}/.ssh,type=bind" // beware on systems in which home directory is not same as ubuntu default (TILab!)
     ],
     "initializeCommand": [
         "sh",
         "-c",
-        "if [ ! -d ${localWorkspaceFolder}/.devcontainer/vscode-server ]; then mkdir -p ${localWorkspaceFolder}/.devcontainer/vscode-server; fi",  // DO_NOT_RELEASE_THIS_LINE
-        "if [ ! -f ${localWorkspaceFolder}/.devcontainer/bash_history ]; then touch ${localWorkspaceFolder}/.devcontainer/bash_history; fi"
+        "mkdir -p ${localWorkspaceFolder}/.devcontainer/vscode-server; touch ${localWorkspaceFolder}/.devcontainer/bash_history;"
     ],
     "postCreateCommand": "printf '\n   ****   Welcome to your ${localWorkspaceFolderBasename} container   ****\n\n\n'"
 }

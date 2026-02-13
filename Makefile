@@ -2,7 +2,7 @@
 $(if $(PROJECT_NAME),,$(error The environment variable PROJECT_NAME is not set!))
 
 
-PROJECT_DIR = $(shell pwd)
+PROJECT_ROOT = $(shell pwd)
 SHELL = /usr/bin/env bash
 BUILD_TYPE = Debug
 include *.mk
@@ -49,20 +49,20 @@ build:  \
 	build-ws02 \
 
 build-ws00: /.dockerenv
-	cd ${PROJECT_DIR}/ws00; \
+	cd ${PROJECT_ROOT}/ws00; \
 	source /opt/ros/${ROS_DISTRO}/setup.bash; \
 	colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=${BUILD_TYPE};
 
 build-ws01: /.dockerenv
-	cd ${PROJECT_DIR}/ws01; \
+	cd ${PROJECT_ROOT}/ws01; \
 	source /opt/ros/${ROS_DISTRO}/setup.bash; \
-	source ${PROJECT_DIR}/ws00/install/setup.bash; \
+	source ${PROJECT_ROOT}/ws00/install/setup.bash; \
 	colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=${BUILD_TYPE}
 
 build-ws02: /.dockerenv
 	source /opt/ros/${ROS_DISTRO}/setup.bash; \
-	source ${PROJECT_DIR}/ws00/install/setup.bash; \
-	source ${PROJECT_DIR}/ws01/install/setup.bash; \
-	cd ${PROJECT_DIR}/ws02; \
+	source ${PROJECT_ROOT}/ws00/install/setup.bash; \
+	source ${PROJECT_ROOT}/ws01/install/setup.bash; \
+	cd ${PROJECT_ROOT}/ws02; \
 	colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=${BUILD_TYPE}
 

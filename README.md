@@ -1,8 +1,8 @@
 ---
 title: "ROS2 Setup - Project Root"
 documentclass: scrreprt
-subtitle: "LVA 183.660 Mobile Robotics 2025 at TU Wien"
-author: lva-iimr@list.tuwien.ac.at
+subtitle: "LVA 191.012 Mobile Robotics 2026 at TU Wien"
+author: lva-mr@list.tuwien.ac.at
 date: \today
 numbersections: false
 linkcolor: blue 
@@ -11,10 +11,12 @@ fontsize: 10pt
 papersize: a4
 ---
 
-## Project root for the [LVA 191.017 Introduction to Mobile Robotics WS2025](https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=191017)
+## Project root for the [LVA 191.012 Mobile Robotics SS2026](https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=191012)
 
-You can place this project in your home folder under `$HOME/projects/iimr`.
-This document contains installation and setup instructions to detail the setup of the lecture environment. 
+To maintain a consistent folder structure, we suggest placing this and similar projects in `$HOME/projects`. 
+We will refer to this directory as `PROJECTS_DIR`. 
+The actual project should be located at `$HOME/projects/mr`, which we will call `PROJECT_ROOT`. 
+This document provides detailed installation and setup instructions for the lecture environment.
 
 ## System Architecture
 
@@ -44,8 +46,8 @@ If you instead want to use the Windows Subsystem for Linux, please follow the gu
 We distinguish between
 
 * Projects directory - place with all projects you are working on (`~/projects`)
-* Project root - a single project (`~/projects/iimr`)
-* Workspace directory - defined by the ROS-Ecosystem to host nodes with sources and binaries. <br>A single project can host multiply workspaces. (`~/projects/iimr/ws00`, `~/projects/iimr/ws01`, `~/projects/iimr/ws02`)
+* Project root - a single project (`~/projects/mr`)
+* Workspace directory - defined by the ROS-Ecosystem to host nodes with sources and binaries. <br> A single project can host multiply workspaces. (`~/projects/mr/ws00`, `~/projects/mr/ws01`, `~/projects/mr/ws02`)
 
 #### Projects directory:
 Create a projects directory somewhere in your home directory on the docker host, e.g. in `~/projects`. It will be used to host your projects.
@@ -59,36 +61,39 @@ echo "if [ -f "env.sh" ]; then source env.sh; fi" >> ~/.bashrc     # forces your
 source ~/.bashrc                                                   # reloads/sources your bash
 mkdir ${PROJECTS_DIR}                                              # creates the PROJECTS_DIR folder
 ```
+
 #### Project root
 The project root will host our project. The directory structure is available as a git repository ready for you to clone.
 
-##### Clone root-iimr
+##### Clone Project Root repository
 
 Configure and add your SSH key to our gitlab server at [gitlab.tuwien.ac.at](gitlab.tuwien.ac.at). A tutorial is available at [https://docs.gitlab.com/ee/user/ssh.html](https://docs.gitlab.com/ee/user/ssh.html)
 We are also suggesting creating a GitHub account and to upload ssh keys as well [https://github.com/settings/keys].
 
-If the .bashrc is ready, we can source it and clone the project root into a directory named "iimr".
+If the .bashrc is ready, we can source it and clone the project root into a directory named "mr".
 ``` bash
 source ~/.bashrc
-cd ${PROJECTS_DIR} 
-git clone git@gitlab.tuwien.ac.at:lva-iimr/ws2025/root-iimr iimr
+git clone git@gitlab.tuwien.ac.at:lva-mr/ws2025/root-mr ${PROJECTS_DIR}/mr
 ```
+
 ##### `.env.local`
 To host multiple mobile robotics projects, we introduced a `.env.local` file. It configures your project and is used by `env.sh`
 It will be created when env.sh is sourced for the first time and it should not be commited into any repository.
+
 ``` bash
-cd ${PROJECTS_DIR}/iimr
+cd ${PROJECTS_DIR}/mr
 source ~/.bashrc    
 ```
 
 On a system with a native ROS installation or inside your docker container, you will see
+
 ``` bash
-Welcome to the project 'iimr'
-** ROS2 jazzy initialized with GazeboSim harmonic**
-sourced /opt/ros/jazzy/setup.bash
-/home/markus/projects/iimr/ws00/install/setup.bash does not exist.
-/home/markus/projects/iimr/ws01/install/setup.bash does not exist.
-/home/markus/projects/iimr/ws02/install/setup.bash does not exist.
+Welcome to the project ' ... '
+** ROS2 ... initialized with GazeboSim ... **
+sourced /opt/ros/ ... /setup.bash
+... ws00/install/setup.bash does not exist.
+... ws01/install/setup.bash does not exist.
+... ws02/install/setup.bash does not exist.
 ```
 
 On a docker host without ROS, you will instead see
@@ -105,7 +110,7 @@ We are using two workspaces, `ws01` and `ws02`. `ws01` holds existing stuff like
 If the .bashrc and the project root is ready we can source it and use the probided Makefile to clone the repos containing the packages we want to use into the correct workspaces.
 
 ``` bash
-cd ${PROJECT_DIR}
+cd ${PROJECT_ROOT}
 make clone-ws00
 make clone-ws01
 ```
@@ -133,7 +138,8 @@ code --install-extension ms-vscode.makefile-tools
 ##### Open and Build Development Container using vscode
 
 ##### Base Container #### 
-You have two options.
+You can download the image or build it on your own, both take time.
+The download is the faster choice if you are in the university network with your computer.
 
 1. You can build the base container.
 2. You can download the base container.
@@ -143,23 +149,22 @@ If you have a slow network, you should build it.
 ###### Option 1. Build Container ##### 
 Run the following commands and get a coffee.
 ``` bash
-cd ${PROJECT_DIR}
+cd ${PROJECT_ROOT}
 source env.sh
-cd ${PROJECT_DIR}/.devcontainer/
+cd ${PROJECT_ROOT}/.devcontainer/
 make base
 ```
 ###### Option 2. Download Container ##### 
-We already prepared a docker image for the project and uploaded it to the [Container Registry](https://gitlab.tuwien.ac.at/lva-iimr/ws2025/root-iimr/container_registry) on gitlab.tuwien.ac.at.
-You can download the image from there or build it on your own, both take time.
-The download is the faster choice if you are in the university network with your computer.
-Therefore create [Personal access tokens](https://gitlab.tuwien.ac.at/-/user_settings/personal_access_tokens) as shown on the screenshot.
+Create [Personal access tokens](https://gitlab.tuwien.ac.at/-/user_settings/personal_access_tokens) as shown on the screenshot.
 
 ![image](./res/screenshot_gitlab_create_access_token.png){width=300px}
 
 With the token you can login on the registry.
 ``` bash
+source env.sh
+cd ${PROJECT_ROOT}/.devcontainer/
 docker login registry.it.tuwien.ac.at -u YOUR-GITLAB-USERNAME 
-docker pull registry.it.tuwien.ac.at/lva-iimr/ws2025/root-iimr/iimr2025-jazzy
+make pull
 ```
 ![image](./res/screenshot_gitlab_login_docker_pull.png){width=300px}
 
@@ -168,7 +173,7 @@ docker pull registry.it.tuwien.ac.at/lva-iimr/ws2025/root-iimr/iimr2025-jazzy
 
 Open VSCode by runnig the following lines on the docker host
 ``` bash
-cd ${PROJECT_DIR}
+cd ${PROJECT_ROOT}
 code .
 ```
 Use ``View->Command Palette...`` or ``Ctrl+Shift+P`` to open the command palette.
@@ -185,7 +190,7 @@ It will be quick because most things were already prepared in the base container
 Now you can use the terminal inside VSCode to run commands. We customized the container image for you so that it is easier for you to distinguish between a host and a container terminal.
 These changes are:
 
-* The running container host name is iimr2025
+* The running container host name is mr2025
 * The user and the host name in the terminal have a yellow background.<br>
 ![image](./res/screenshot_vscode_new_terminal.png){width=300px}
 ![image](./res/screenshot_vscode_terminal_open.png){width=300px}
@@ -194,15 +199,15 @@ These changes are:
 A other way to connect to the running docker container is by connecting to for a 'normal' terminal. You can use the following command for it.<br>
 
 ``` bash
-cd ${PROJECT_DIR}
-# it runs: docker exec -it -e TERM=xterm-256color -w $(PROJECT_DIR) $(PROJECT_NAME) bash
+cd ${PROJECT_ROOT}
+# it runs: docker exec -it -e TERM=xterm-256color -w $(PROJECT_ROOT) $(PROJECT_NAME) bash
 make attach
 ```
 
 ##### building ws00
 ws00 needs to be build only once it normaly holds external tools not written by tuw_robotics.
 ``` bash
-cd ${PROJECT_DIR}
+cd ${PROJECT_ROOT}
 make build-ws00  # builds ws00
 ```
 ##### test ws00
@@ -231,12 +236,12 @@ We need three terminals on for the simulator, one to spawn the robot with debugg
 
 ``` bash
 # launches gazebo with a world
-ros2 launch iimr_gz_bringup world.launch.py world:=small_size_league
+ros2 launch mr_gz_bringup world.launch.py world:=small_size_league
 ```
 Don't forget to press the play button!!!
 ``` bash
 # spawns robot
-ros2 launch  iimr_gz_bringup model.launch.py model:=microbit z:=0.1 entity_name:=r0 ros_gz_bridge_launch:=true rviz_launch:=false
+ros2 launch  mr_gz_bringup model.launch.py model:=microbit z:=0.1 entity_name:=r0 ros_gz_bridge_launch:=true rviz_launch:=false
 ```
 ``` bash
 # teleop mouse the cmd_vel remapped
@@ -251,7 +256,7 @@ At the moment, it is empty.
 The following two commands will clone and build the repository needed for your exercise.
 
 ``` bash
-cd ${PROJECT_DIR}
+cd ${PROJECT_ROOT}
 make clone-ws02 # clones repositories
 make build-ws02 # calles colcon build for the ws
 ```
@@ -260,11 +265,11 @@ make build-ws02 # calles colcon build for the ws
 In order to test ws00 let us launch turtlesim in two different terminals `tmux new-session \; split-window -v`.
 
 ``` bash
-ros2 run iimr_pubsub talker
+ros2 run mr_pubsub talker
 ```
 
 ``` bash
-ros2 run iimr_pubsub listener
+ros2 run mr_pubsub listener
 ```
 
 
