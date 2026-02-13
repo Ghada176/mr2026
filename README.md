@@ -200,8 +200,10 @@ cd ${PROJECT_ROOT}
 # it runs: docker exec -it -e TERM=xterm-256color -w $(PROJECT_ROOT) $(PROJECT_NAME) bash
 make attach
 ```
-![image](./res/screenshot_ubuntu_terminal_attached.png){width=300px}
 We __strongly suggest__ using a terminal attached to the Docker container to run commands rather than the built-in VS Code terminal, as VS Code does not forward all keyboard shortcuts. 
+
+![image](./res/screenshot_ubuntu_terminal_attached.png){width=300px}
+
 
 ##### building ws00
 ws00 only needs to be built once. It typically contains external tools that do not require modification.
