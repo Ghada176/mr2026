@@ -15,7 +15,7 @@ papersize: a4
 
 To maintain a consistent folder structure, we suggest placing this and similar projects in `$HOME/projects`. 
 We will refer to this directory as `PROJECTS_DIR`. 
-The actual project should be located at `$HOME/projects/root-mr`, which we will call `PROJECT_ROOT`. 
+The actual project should be located at `$HOME/projects/mr2026`, which we will call `PROJECT_ROOT`. 
 This document provides detailed installation and setup instructions for the lecture environment.
 
 ## System Architecture
@@ -46,8 +46,8 @@ If you instead want to use the Windows Subsystem for Linux, please follow the gu
 We distinguish between
 
 * Projects directory - place with all projects you are working on (`~/projects`)
-* Project root - a single project (`~/projects/root-mr`)
-* Workspace directory - defined by the ROS-Ecosystem to host nodes with sources and binaries. <br> A single project can host multiply workspaces. (`~/projects/root-mr/ws00`, `~/projects/root-mr/ws01`, `~/projects/root-mr/ws02`)
+* Project root - a single project (`~/projects/mr2026`)
+* Workspace directory - defined by the ROS-Ecosystem to host nodes with sources and binaries. <br> A single project can host multiply workspaces. (`~/projects/mr2026/ws00`, `~/projects/mr2026/ws01`, `~/projects/mr2026/ws02`)
 
 #### Projects directory:
 Create a projects directory somewhere in your home directory on the docker host, e.g. in `~/projects`. It will be used to host your projects.
@@ -73,7 +73,7 @@ We are also suggesting creating a GitHub account and to upload ssh keys as well 
 If the .bashrc is ready, we can source it and clone the project root into a directory named "mr".
 ``` bash
 source ~/.bashrc
-git clone git@gitlab.tuwien.ac.at:lva-mr/2026/root-mr.git ${PROJECTS_DIR}/root-mr
+git clone git@gitlab.tuwien.ac.at:lva-mr/2026/root-mr.git ${PROJECTS_DIR}/mr2026
 ```
 
 ##### `.env.local`
@@ -81,7 +81,7 @@ To host multiple mobile robotics projects, we introduced a `.env.local` file. It
 It will be created when env.sh is sourced for the first time and it should not be commited into any repository.
 
 ``` bash
-cd ${PROJECTS_DIR}/root-mr
+cd ${PROJECTS_DIR}/mr2026
 source ~/.bashrc    
 ```
 

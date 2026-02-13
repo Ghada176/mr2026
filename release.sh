@@ -48,14 +48,10 @@ rsync -av --exclude={.git,__pycache__,release.sh} --delete $SRC/ws02/src/iimr/ii
 
 # replace the color scheme from Dark to Light
 find $DES/.vscode/settings.json -type f -exec sed -i 's/Default Dark Modern/Ayu Dark Bordered        /g' {} +
-# removes lines between REMOVE_START and REMOVE_END
-find $DES -type f -name "*" -exec sed -i '/REMOVE_START/,/REMOVE_END/d' {} + # removes lines
-# removes with comment RWC: means all lines with RWC are commented out
-find $DES -type f -name "*" -exec sed -i '/RWC:/ s|^|//|' {} + # removes with comment 
-# removes the RWC: from the header and source files
-find $DES -type f  \( -iname "*" -o -iname "*.cpp" \) -exec sed -i 's|'RWC:'|''|g' {} + # removes the RWC: string
-# removes lines with DO_NOT_RELEASE_THIS_LINE commend
-find $DES -type f -exec grep -l "DO_NOT_RELEASE_THIS_LINE" {} \; -exec sed -i '/DO_NOT_RELEASE_THIS_LINE/d' {} \;
+//# removes with comment  means all lines with RWC are commented out
+//find $DES -type f -name "*" -exec sed -i '// s|^|//|' {} + # removes with comment 
+//# removes the  from the header and source files
+//find $DES -type f  \( -iname "*" -o -iname "*.cpp" \) -exec sed -i 's|''|''|g' {} + # removes the  string
 
 
 push_repo () {
