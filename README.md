@@ -73,7 +73,7 @@ We are also suggesting creating a GitHub account and to upload ssh keys as well 
 If the .bashrc is ready, we can source it and clone the project root into a directory named "mr".
 ``` bash
 source ~/.bashrc
-git clone git@gitlab.tuwien.ac.at:lva-mr/ws2025/root-mr ${PROJECTS_DIR}/mr
+git clone git@gitlab.tuwien.ac.at:lva-mr/2026/root-mr.git ${PROJECTS_DIR}/mr
 ```
 
 ##### `.env.local`
@@ -188,7 +188,7 @@ It will be quick because most things were already prepared in the base container
 Now you can use the terminal inside VSCode to run commands. We customized the container image for you so that it is easier for you to distinguish between a host and a container terminal.
 These changes are:
 
-* The running container host name is mr2025
+* The running container host name is mr2026
 * The user and the host name in the terminal have a yellow background.<br>
 ![image](./res/screenshot_vscode_terminal_open.png){width=300px}
 ![image](./res/screenshot_vscode_new_terminal.png){width=300px}
