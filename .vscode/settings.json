@@ -2,7 +2,7 @@
     "python.autoComplete.extraPaths": [
         "/opt/ros/jazzy/lib/Python.8/site-packages"
     ],
-    "workbench.colorTheme": "Default Light Modern",
+    // "workbench.colorTheme": "Default Light Modern",
     "python.analysis.extraPaths": [
         "/opt/ros/jazzy/lib/python3.12/site-packages"
     ],

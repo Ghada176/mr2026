@@ -28,7 +28,7 @@
                 "ms-vscode.makefile-tools",
                 "ms-azuretools.vscode-docker",
                 "ms-python.python",
-                "saoudrizwan.claude-dev", // DO_NOT_RELEASE_THIS_LINE
+                "anthropic.claude-code", // DO_NOT_RELEASE_THIS_LINE
                 "xaver.clang-format"
             ]
         }

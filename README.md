@@ -151,7 +151,6 @@ Run the following commands and get a coffee.
 ``` bash
 cd ${PROJECT_ROOT}
 source env.sh
-cd ${PROJECT_ROOT}/.devcontainer/
 make base
 ```
 ###### Option 2. Download Container ##### 
@@ -162,7 +161,6 @@ Create [Personal access tokens](https://gitlab.tuwien.ac.at/-/user_settings/pers
 With the token you can login on the registry.
 ``` bash
 source env.sh
-cd ${PROJECT_ROOT}/.devcontainer/
 docker login registry.it.tuwien.ac.at -u YOUR-GITLAB-USERNAME 
 make pull
 ```
@@ -192,63 +190,38 @@ These changes are:
 
 * The running container host name is mr2025
 * The user and the host name in the terminal have a yellow background.<br>
-![image](./res/screenshot_vscode_new_terminal.png){width=300px}
 ![image](./res/screenshot_vscode_terminal_open.png){width=300px}
+![image](./res/screenshot_vscode_new_terminal.png){width=300px}
+###### Attached terminal
 
-###### Docker terminal
-A other way to connect to the running docker container is by connecting to for a 'normal' terminal. You can use the following command for it.<br>
-
+Another way to connect to a running Docker container is via a standard terminal. You can use the following command to do so:
 ``` bash
 cd ${PROJECT_ROOT}
 # it runs: docker exec -it -e TERM=xterm-256color -w $(PROJECT_ROOT) $(PROJECT_NAME) bash
 make attach
 ```
+![image](./res/screenshot_ubuntu_terminal_attached.png){width=300px}
+We __strongly suggest__ using a terminal attached to the Docker container to run commands rather than the built-in VS Code terminal, as VS Code does not forward all keyboard shortcuts. 
 
 ##### building ws00
-ws00 needs to be build only once it normaly holds external tools not written by tuw_robotics.
+ws00 only needs to be built once. It typically contains external tools that do not require modification.
+
 ``` bash
 cd ${PROJECT_ROOT}
+make clone-ws00  # clones repositories
+make rosdep      # is only needed once to install dependencies inside your docker container
 make build-ws00  # builds ws00
 ```
-##### test ws00
-In order to test ws00 let us launch turtlesim in two different terminals `tmux new-session \; split-window -v`.
-In the first terminal run
-``` bash
-ros2 run turtlesim turtlesim_node # runs turtlesim
-```
-and in a second bash teleop.
-``` bash
-ros2 run mouse_teleop mouse_teleop --ros-args -p twist_stamped:=false -r mouse_vel:=/turtle1/cmd_vel
-```
-If this does not work, make sure that all packages were cloned/built without errors and refer to **Addendum C**.
-
 
 ##### building ws01
-ws01 holds our customized Gazebo simulation.
+ws01 holds the interface to the simulation eviroment used.
 
 ``` bash
 # builds ws01
-make build-ws01
+make clone-ws01  # clones repositories
+make rosdep      # is only needed once to install dependencies inside your docker container
+make build-ws01  # builds ws00
 ```
-
-###### Test ws01
-We need three terminals on for the simulator, one to spawn the robot with debugging tools and one to control the robot. `tmux new-session \; split-window -v \; split-window -v \; select-layout even-vertical`.
-
-``` bash
-# launches gazebo with a world
-ros2 launch mr_gz_bringup world.launch.py world:=small_size_league
-```
-Don't forget to press the play button!!!
-``` bash
-# spawns robot
-ros2 launch  mr_gz_bringup model.launch.py model:=microbit z:=0.1 entity_name:=r0 ros_gz_bridge_launch:=true rviz_launch:=false
-```
-``` bash
-# teleop mouse the cmd_vel remapped
-ros2 run mouse_teleop mouse_teleop --ros-args -p twist_stamped:=false -r mouse_vel:=/r0/cmd_vel
-```
-
-![image](./res/screenshot_vscode_gazebo_ssl_teleop.png){width=600px}
 
 ##### building ws02
 ws02 is the workspace for your code.
@@ -261,17 +234,27 @@ make clone-ws02 # clones repositories
 make build-ws02 # calles colcon build for the ws
 ```
 
-###### Test ws02
-In order to test ws00 let us launch turtlesim in two different terminals `tmux new-session \; split-window -v`.
+
+###### Test ws00 and ws01
+
+In order to test ws00 and ws01 let us launch Stage and a keyboard control node in two bashes using tmux.<br>
 
 ``` bash
-ros2 run mr_pubsub talker
+ tmux new-session \; split-window -v
+```
+__HINT__: To use copy and paste with your mouse in temux, hold down the **Shift** key while performing the action.
+
+
+``` bash
+# launches stage with a vehicle
+ros2 launch stage_ros2 stage.launch.py world:=cave
 ```
 
 ``` bash
-ros2 run mr_pubsub listener
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
 ```
 
+![image](./res/screenshot_stage_keyboard_control.png){width=600px}
 
 ---
 
