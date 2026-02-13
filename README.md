@@ -11,7 +11,12 @@ fontsize: 10pt
 papersize: a4
 ---
 
+<mark style="background-color: red; color: white;">
+This document is currently under review and might undergo minor changes until the lecture starts.
+</mark>
+
 ## Project root for the [LVA 191.012 Mobile Robotics SS2026](https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=191012)
+
 
 To maintain a consistent folder structure, we suggest placing this and similar projects in `$HOME/projects`. 
 We will refer to this directory as `PROJECTS_DIR`. 
