@@ -4,7 +4,7 @@ ws00/src/Stage:
 ws01/src/stage_ros2:
 		git clone -b jazzy https://github.com/tuw-robotics/stage_ros2.git $@
 		
-ws01/src/mr:
+ws02/src/mr:
 		git clone -b jazzy git@gitlab.tuwien.ac.at:lva-mr/2026/mr.git $@
 
 clone-ws00: \
