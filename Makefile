@@ -7,6 +7,7 @@ SHELL = /usr/bin/env bash
 BUILD_TYPE = Debug
 RED = \033[0;31m
 GREEN = \033[0;32m
+ORANGE = \033[0;33m
 NC = \033[0m # No Color
 include *.mk
 
@@ -26,7 +27,8 @@ help:
 
 check_in_container:
 	@if [ ! -f /.dockerenv ]; then \
-		printf "$(RED)ERROR: This target must be run inside a Docker container!$(NC)\n"; \
+		printf "$(ORANGE)WARNING: This target must be run inside a docker container!\n"; \
+		printf " --> excute:$(NC) make attach"; \
 		kill -INT $$PPID; \
 	fi
 
