@@ -4,35 +4,5 @@
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
-
-
-        {
-            "name": "talker",
-            "type": "cppdbg",
-            "request": "launch",
-            "program": "${workspaceFolder}/ws02/install/iimr_pubsub/lib/iimr_pubsub/talker",
-            "args": [],
-            "stopAtEntry": true,
-            "cwd": "${workspaceFolder}",
-        },
-        {
-            "name": "listener",
-            "type": "cppdbg",
-            "request": "launch",
-            "program": "${workspaceFolder}/ws02/install/iimr_pubsub/lib/iimr_pubsub/listener",
-            "args": [],
-            "stopAtEntry": true,
-            "cwd": "${workspaceFolder}",
-        },
-        {
-            "name": "iimr_action: behavior.py",
-            "type": "python",
-            "request": "launch",
-            "program": "${workspaceFolder}/ws02/src/iimr/iimr_actions/scripts/behavior.py",
-            "args": ["--ros-args", "-r", "/tf:=tf", "-r", "/tf_static:=tf_static", "-r", "__ns:=/r0", "-r", "use_sim_time:=true"],
-            "console": "integratedTerminal",
-            "justMyCode": true,
-            "cwd": "${workspaceFolder}",
-        },
     ]
 }

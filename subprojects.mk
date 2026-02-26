@@ -1,5 +1,8 @@
 ws00/src/Stage:
 		git clone -b ros2 https://github.com/tuw-robotics/Stage.git $@
+		
+ws00/src/marker_msgs:
+		git clone -b ros2 https://github.com/tuw-robotics/marker_msgs.git $@
 
 ws01/src/stage_ros2:
 		git clone -b jazzy https://github.com/tuw-robotics/stage_ros2.git $@
