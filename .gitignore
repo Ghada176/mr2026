@@ -7,3 +7,4 @@ ws*
 .env.local
 core.*
 README.pdf
+submissions/

@@ -10,8 +10,8 @@
             "USER_GID": "${localEnv:GROUP_ID}",
             "PROJECTS_DIR": "${localEnv:PROJECTS_DIR}",
             "PROJECT_NAME": "${localEnv:PROJECT_NAME}",
-            "DOCKER_OWNER": "${localEnv:DOCKER_OWNER}",
-            "DOCKER_PREFIX": "${localEnv:DOCKER_PREFIX}",
+            "CONTAINER_REGISTRY": "${localEnv:CONTAINER_REGISTRY}",
+            "CONTAINER_PREFIX": "${localEnv:CONTAINER_PREFIX}",
             "ROS_DISTRO": "${localEnv:ROS_DISTRO}",
             "GZ_VERSION": "${localEnv:GZ_VERSION}"
         }
@@ -41,8 +41,8 @@
         "--net=host",
         "--pid=host",
         "--ipc=host",
-        "--hostname=${localEnv:DOCKER_PREFIX}",
-        "--add-host=${localEnv:DOCKER_PREFIX}:127.0.0.1",
+        "--hostname=${localEnv:CONTAINER_PREFIX}",
+        "--add-host=${localEnv:CONTAINER_PREFIX}:127.0.0.1",
         "--name=${localWorkspaceFolderBasename}",
         "-e", "DISPLAY=${env:DISPLAY}"
     ],

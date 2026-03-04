@@ -26,8 +26,8 @@ help:
 	@echo ""
 
 check_in_container:
-	@if [ ! -f /.dockerenv ]; then \
-		printf "$(ORANGE)WARNING: This target must be run inside a docker container!\n"; \
+	@if [ ! -f /.dockerenv ] && [ ! -f /run/.containerenv ]; then \
+		printf "$(ORANGE)WARNING: This target must be run inside a container!\n"; \
 		printf " --> excute:$(NC) make attach"; \
 		kill -INT $$PPID; \
 	fi

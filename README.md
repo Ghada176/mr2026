@@ -73,9 +73,9 @@ The project root will host our project. The directory structure is available as 
 ##### Clone Project Root repository
 
 Configure and add your SSH key to our gitlab server at [gitlab.tuwien.ac.at](gitlab.tuwien.ac.at). A tutorial is available at [https://docs.gitlab.com/ee/user/ssh.html](https://docs.gitlab.com/ee/user/ssh.html)
-We are also suggesting creating a GitHub account and to upload ssh keys as well [https://github.com/settings/keys].
+We are also suggesting creating a GitHub account and to upload ssh keys as well (https://github.com/settings/keys).
 
-If the .bashrc is ready, we can source it and clone the project root into a directory named "mr".
+If the .bashrc is ready, we can source it and clone the project root into a directory named "mr2026".
 ``` bash
 source ~/.bashrc
 git clone git@gitlab.tuwien.ac.at:lva-mr/2026/root-mr.git ${PROJECTS_DIR}/mr2026
@@ -184,7 +184,8 @@ Search for the command ``Dev Containers: Reopen in Container`` and execute it.<b
 ![image](./res/screenshot_vscode_first_launch_host.png){width=300px}
 
 This will build your development Docker container for you.
-It will be quick because most things were already prepared in the base container. Now you are inside the container.<br>
+It will be quick because most things were already prepared in the base container (If you get stuck here, have a look at **Addendum C**).
+You are now inside the container.<br>
 ![image](./res/screenshot_vscode_first_launch_container.png){width=300px}
 
 
@@ -249,7 +250,7 @@ In order to test ws00 and ws01 let us launch Stage and a keyboard control node i
 ``` bash
  tmux new-session \; split-window -v
 ```
-__HINT__: To use copy and paste with your mouse in temux, hold down the **Shift** key while performing the action.
+__HINT__: To use copy and paste with your mouse in tmux, hold down the **Shift** key while performing the action.
 
 
 ``` bash
@@ -266,7 +267,7 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 ---
 
 
-## Addendum 
+## Addendum
 ### A: Windows Subsystem for Linux
 If you are running either Windows 10 (Build 19044 or newer) or Windows 11, you can make use of the Windows Subsystem for Linux as a host for your docker container instead of a native Ubuntu installation. This part of the instructions is designed to get this subsystem set up, so you can follow along with Section .
 
@@ -338,6 +339,13 @@ find -path */.git/config -exec sed -i 's/ssh:\/\/git@gitlab.tuwien.ac.at:822\//h
 find -path */.git/config -exec sed -i 's/https:\/\/gitlab.tuwien.ac.at\//ssh:\/\/git@gitlab.tuwien.ac.at:822\//g' {} + # https -> key
 ```
 
+####  Devcontainer Build/Attach stuck at "Connection to container"
+On certain version combinations of involved software, the VScode devcontainer extension is prone to locking up when trying to connect to a container after successfully starting it (to see if the container was successfully started, you can run `docker ps`).
+
+You can work around this issue by using the `Ctrl` + `Shift` + `P` shortcut to bring up the command pallete and running the `Developer:Reload Window`-command.
+
+For more info, see [this github issue](https://github.com/microsoft/vscode-remote-release/issues/11306).
+
 ####  Failure to build a workspace due to CMake error
 Should you be unable to build a package due to missing dependencies, the build process of the entire workspace will be aborted.
 ![image](./res/screenshot_build_fail_no_container.png){width=300px}
@@ -346,7 +354,7 @@ __Solution:__
 Make sure you have started the Docker container and that VSCode or the terminal which you are currently using is connected to the container.
 
 
-###  GUI applications fail to start inside the Docker container
+####  GUI applications fail to start inside the Docker container
 If GUI applications are not working from inside the container, your display manager may not be configured to work with Docker.
 
 __Solution:__
@@ -358,7 +366,9 @@ If this command does not solve the issue, you might have to play around with you
 
 
 #### Issues running docker on WSL
-Some students have reported issues when running docker on the WSL. Specifics are detailed in the [TUWEL discussion forum](https://tuwel.tuwien.ac.at/mod/forum/discuss.php?d=447782).
+Some students have reported issues when running docker on the WSL.
+Using a [setup guide for the appropriate Ubuntu version](https://dev.to/0xkoji/setting-up-docker-on-wsl2-with-ubuntu-2404-an-easy-guide-59cd), granting the windows user full administrator privileges and disabling any VPNs was able to solve these issues in the past.
+
 
 ### D: Unsupported installations
 #### Running ROS natively without Docker

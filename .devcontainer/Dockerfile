@@ -1,8 +1,8 @@
-ARG DOCKER_OWNER
-ARG DOCKER_PREFIX
+ARG CONTAINER_REGISTRY
+ARG CONTAINER_PREFIX
 ARG ROS_DISTRO
 ARG GZ_VERSION
-ARG ROOT_CONTAINER=${DOCKER_OWNER}/${DOCKER_PREFIX}-${ROS_DISTRO}
+ARG ROOT_CONTAINER=${CONTAINER_REGISTRY}/${CONTAINER_PREFIX}-${ROS_DISTRO}
 FROM $ROOT_CONTAINER
 
 ARG USERNAME
@@ -28,7 +28,7 @@ RUN usermod -a -G video $USERNAME
 RUN mkdir -p $PROJECTS_DIR \
     && chown -R  $USERNAME:$USERNAME $PROJECTS_DIR 
 RUN apt-get update && apt-get upgrade -y
-ENV SHELL /bin/bash
+ENV SHELL=/bin/bash
 
 # ********************************************************
 # * Anything else you want to do like clean up goes here *

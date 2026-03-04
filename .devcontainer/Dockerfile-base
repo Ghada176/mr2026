@@ -1,5 +1,5 @@
 ARG ROS_DISTRO=jazzy
-FROM ros:${ROS_DISTRO}
+FROM docker.io/library/ros:${ROS_DISTRO}
 ARG GZ_VERSION=harmonic
 
 # update pkg index and upgrade installed pkgs clean will be done on the end
