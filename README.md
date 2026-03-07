@@ -11,10 +11,6 @@ fontsize: 10pt
 papersize: a4
 ---
 
-<mark style="background-color: red; color: white;">
-This document is currently under review and might undergo minor changes until the lecture starts.
-</mark>
-
 ## Project root for the [LVA 191.012 Mobile Robotics SS2026](https://tiss.tuwien.ac.at/course/courseDetails.xhtml?courseNr=191012)
 
 
@@ -281,7 +277,7 @@ After finishing the installation, use the GUI to search for and install the foll
 * Makefile Tools
 * Python
 
-#### WSL
+#### WSL Setup
 Run powershell as an administrator and use the command below to install WSL with an image of the default distribution (which conveniently happens to be Ubuntu Jammy!).
 ```
 wsl --install
@@ -305,6 +301,17 @@ Some useful tips at the end:
 
 You are now ready to follow along with part A of these instructions. However, since you have already set up VSCode and all required extensions, you can skip the first code block of the VSCode chapter.
 
+#### WSL Issues
+##### missing `/dev/dri`
+The container fails to start because the `/dev/dri` folder is missing, preventing the bind mount. The error appears as follows:  
+`Error response from daemon: invalid mount config for type "bind": bind source path does not exist: /dev/dri`
+
+__Solution:__  
+Create the directory in the subsystem before launching VS Code:
+
+```bash
+sudo mkdir -p /dev/dri
+```
 
 ### B: Helpful Tips
 
