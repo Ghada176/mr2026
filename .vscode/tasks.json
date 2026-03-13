@@ -7,8 +7,8 @@
       "id": "pkgs",
       "description": "Which ros pkg do like?",
       "options": [
-        "pubsub",
-        "teleop_tools",
+        "mr_move",
+        "mr_viz"
       ]
     },
     {
