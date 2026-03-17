@@ -229,14 +229,7 @@ make build-ws01  # builds ws00
 
 ##### building ws02
 ws02 is the workspace for your code.
-At the moment, it is empty.
-The following two commands will clone and build the repository needed for your exercise.
-
-``` bash
-cd ${PROJECT_ROOT}
-make clone-ws02 # clones repositories
-make build-ws02 # calles colcon build for the ws
-```
+It will be installed and tested truing the first exercise.
 
 
 ###### Test ws00 and ws01
@@ -386,3 +379,37 @@ Then, take a look at "Dockerfile-base" located in this repository. This file is 
 Make sure to remove `RUN` from every command, preface them with `sudo` instead and substitute all occurences of `$ROS_DISTRO` with `jazzy`.
 
 Finally, install VSCode and the required extensions.
+
+
+### Podman
+
+To use **Podman** instead of Docker, you must modify your environment files and your local VS Code configuration.
+
+#### CONTAINER_ENGINE
+In `.env.local` or `env.sh`, set the `CONTAINER_ENGINE` variable to `podman`.
+
+#### Local VS Code Settings
+Update `~/.config/Code/User/settings.json` with the following lines:
+
+```json
+{
+  "dev.containers.dockerPath": "podman",
+  "dev.containers.dockerComposePath": "podman-compose",
+  "docker.host": "unix:///run/user/1000/podman/podman.sock"
+}
+```
+#### Troubleshooting Permissions
+If you encounter permission issues, add `--userns=keep-id` to the runArgs in `devcontainer.json`. If you use `make run`, also add this flag to the run command in `.devcontainer/Makefile`.
+
+
+### General Issues
+
+#### Permissions on `.devcontainer/users/projects`
+
+The container engine mounts the project folder `${PROJECT_ROOT}` and the `.ssh` directory into the devcontainer, creating these folders automatically for the mount.
+
+Currently, these folders are created with `root` ownership when using Docker, or with UID `100000` when using Podman. This causes permission issues when trying to move or remove the `.devcontainer/users` folder later. You can solve this by updating the permissions with:
+
+```bash
+sudo chown -R $(id -u):$(id -g) ${PROJECT_ROOT}/.devcontainer/users
+```
