@@ -108,5 +108,4 @@
     },
     "chat.disableAIFeatures": true,
     "workbench.layoutControl.enabled": false,
-    "cmake.sourceDirectory": "/home/markus/projects/mr/ws00/src/Stage"
 }
