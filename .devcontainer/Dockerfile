@@ -36,14 +36,6 @@ ENV SHELL=/bin/bash
 
 # [Optional] Set the default user. Omit if you want to keep the default as root.
 USER $USERNAME
-# enable some tmux features
-RUN echo 'set -g mouse on' >> ~/.tmux.conf
-RUN echo 'bind-key k kill-session' >> ~/.tmux.conf
-RUN echo 'set-option -g history-limit 100000' >> ~/.tmux.conf
-RUN echo 'set -g pane-border-format "#{pane_index} #{pane_title}"' >> ~/.tmux.conf
-RUN echo 'set -g pane-border-status bottom' >> ~/.tmux.conf
-# forces your bash to source env.sh if it exists
-RUN echo "if [ -f "env.sh" ]; then source env.sh; fi" >> ~/.bashrc 
 # change bash colour in container
 RUN sed -i 's|\\\[\\033\[01;32m\\\]\\u@\\h|\\\[\\033\[01;43m\\\]\\u@\\h|g' ~/.bashrc 
 CMD ["/bin/bash"]

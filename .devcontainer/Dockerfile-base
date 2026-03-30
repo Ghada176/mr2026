@@ -2,11 +2,9 @@ ARG ROS_DISTRO=jazzy
 FROM docker.io/library/ros:${ROS_DISTRO}
 ARG GZ_VERSION=harmonic
 
-# update pkg index and upgrade installed pkgs clean will be done on the end
-RUN apt-get update && apt-get upgrade -y
 
 # install utils (like git, vim, nano, ...)
-RUN apt-get install -y  \
+RUN apt-get update && apt-get install -y  \
        gdb              \
        bash-completion  \
        cmake-curses-gui \
@@ -21,23 +19,24 @@ RUN apt-get install -y  \
        clang-format     \
        keychain         \
        geany            \
-       meld 
+       meld             \
+       gnuplot          \
+      && rm -rf /var/lib/apt/lists/*
 
        
 # install common libs dependencies
-RUN apt-get install -y  \
-      libopencv-dev
-
-# install stage dependencies
-RUN apt-get install  -y \
+RUN apt-get update && apt-get install -y  \
       libfltk1.3-dev \
       libjpeg-dev \
       libtool \
       libltdl-dev \
-      libtool-bin
+      libtool-bin \
+      libopencv-dev \
+      python3.12-venv \
+      && rm -rf /var/lib/apt/lists/*
 
 # install basic ros pgks
-RUN apt-get install  -y \
+RUN apt-get update && apt-get install -y  \
       ros-${ROS_DISTRO}-rviz2 \
       ros-${ROS_DISTRO}-ament-cmake-cppcheck \
       ros-${ROS_DISTRO}-ament-cmake-cpplint \
@@ -59,7 +58,5 @@ RUN apt-get install  -y \
       ros-${ROS_DISTRO}-ament-cmake-pycodestyle \
       ros-${ROS_DISTRO}-rqt \
       ros-${ROS_DISTRO}-rqt-reconfigure \
-      ros-${ROS_DISTRO}-rqt-tf-tree
-
-# clean up apt cache
-RUN rm -rf /var/lib/apt/lists/*
+      ros-${ROS_DISTRO}-rqt-tf-tree \
+      && rm -rf /var/lib/apt/lists/*

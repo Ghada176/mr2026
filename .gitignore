@@ -8,3 +8,4 @@ ws*
 core.*
 README.pdf
 submissions/
+compile_commands.json

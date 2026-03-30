@@ -41,22 +41,24 @@
         "--net=host",
         "--pid=host",
         "--ipc=host",
-        "--hostname=${localEnv:CONTAINER_PREFIX}",
-        "--add-host=${localEnv:CONTAINER_PREFIX}:127.0.0.1",
+        "--hostname=${localEnv:PROJECT_NAME}",
+        "--add-host=${localEnv:PROJECT_NAME}:127.0.0.1",
         "--name=${localWorkspaceFolderBasename}",
         "-e", "DISPLAY=${env:DISPLAY}"
     ],
     "mounts": [
        "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind,consistency=cached",
        "source=/dev/dri,target=/dev/dri,type=bind,consistency=cached",
-       "source=${localWorkspaceFolder}/.devcontainer/bash_history,target=${localEnv:HOME}/.bash_history,type=bind",
-       "source=${localWorkspaceFolder}/.devcontainer/vscode-server,target=${localEnv:HOME}/.vscode-server,type=bind", 
+       "source=${localWorkspaceFolder}/.devcontainer/user,target=${localEnv:HOME},type=bind",
        "source=${localEnv:HOME}/.ssh,target=${localEnv:HOME}/.ssh,type=bind" // beware on systems in which home directory is not same as ubuntu default (TILab!)
     ],
     "initializeCommand": [
         "sh",
         "-c",
-        "mkdir -p ${localWorkspaceFolder}/.devcontainer/vscode-server; touch ${localWorkspaceFolder}/.devcontainer/bash_history;"
+        "cd ${localWorkspaceFolder}/.devcontainer/ && \
+         if [ ! -d user ]; then tar -xzf user.tar.gz -C .; fi && \
+         mkdir -p ./user/.ssh && \
+         mkdir -p ./user/$(realpath --relative-to=$HOME ${localWorkspaceFolder})"
     ],
     "postCreateCommand": "printf '\n   ****   Welcome to your ${localWorkspaceFolderBasename} container   ****\n\n\n'"
 }

@@ -15,7 +15,7 @@ all: help
 
 help:
 	@echo ""
-	@echo "   Help Menu"
+	@echo "   Help Menu - using \"$(CONTAINER_ENGINE)\""
 	@echo ""
 	@echo "   make base       - builds the base image used by the devcontainer"
 	@echo "   make attach     - attaches the bash to the devcontainer"
@@ -27,43 +27,48 @@ help:
 	@echo ""
 	@echo "   more"
 	@echo ""
-	@echo "   docker/podman login -u ${CONTAINER_REGISTRY}   - login to registry"
-	@echo "   docker/podman login registry.it.tuwien.ac.at -u USERNAME"
-	@echo "   docker/podman image prune      - deletes all unlinked images"
-	@echo "   docker/podman system prune -a  - removes unused containers, networks, images, and cache"
-	@echo "   docker/podman system df        - docker disk usage"
+	@echo "   $(CONTAINER_ENGINE) login -u ${CONTAINER_REGISTRY}   - login to registry"
+	@echo "   $(CONTAINER_ENGINE) login registry.it.tuwien.ac.at -u USERNAME"
+	@echo "   $(CONTAINER_ENGINE) image prune      - deletes all unlinked images"
+	@echo "   $(CONTAINER_ENGINE) system prune -a  - removes unused containers, networks, images, and cache"
+	@echo "   $(CONTAINER_ENGINE) system df        - docker disk usage"
 	@echo ""
 
+engine_info:
+	@echo "Using \"$(CONTAINER_ENGINE)\""
+
+fix-permissions:
+	@sudo chown -R $(USER):$(USER) user
 
 attach:
 	@$(CONTAINER_ENGINE) exec -it -e TERM=xterm-256color -w $(PROJECT_ROOT) $(PROJECT_NAME) bash
 
-base:
+base: engine_info
 	@echo "${CONTAINER_REGISTRY}/${DOCKER_IMAGE_BASE}"
 	@$(CONTAINER_ENGINE) build --rm -t ${CONTAINER_REGISTRY}/${DOCKER_IMAGE_BASE}  -f Dockerfile-base  --build-arg GZ_VERSION=${GZ_VERSION} --build-arg ROS_DISTRO=${ROS_DISTRO} .
 
-base-no-cache:
+base-no-cache: engine_info
 	@$(CONTAINER_ENGINE) build --no-cache --rm -t ${CONTAINER_REGISTRY}/${DOCKER_IMAGE_BASE}  -f Dockerfile-base  --build-arg GZ_VERSION=${GZ_VERSION} --build-arg ROS_DISTRO=${ROS_DISTRO} .
 
-push:
+push: engine_info
 	@$(CONTAINER_ENGINE) push $(CONTAINER_REGISTRY)/$(DOCKER_IMAGE_BASE)
 
-pull:
+pull: engine_info
 	@$(CONTAINER_ENGINE) pull $(CONTAINER_REGISTRY)/$(DOCKER_IMAGE_BASE)
 
-containers:
+containers: engine_info
 	@$(CONTAINER_ENGINE) ps -a  --format "table {{.Names}}\t{{.ID}}\t{{.Status}}"
 
-remove:
+remove: engine_info
 	@$(CONTAINER_ENGINE) stop $(PROJECT_NAME); $(CONTAINER_ENGINE) rm $(PROJECT_NAME)
 
-rmi:
+rmi: engine_info
 	@$(CONTAINER_ENGINE) image rm -f $$($(CONTAINER_ENGINE) images -a -q --filter "reference=*$(PROJECT_NAME)*")
 
-prune:
+prune: engine_info
 	$(CONTAINER_ENGINE) image prune
 
-build-run:
+build-run: engine_info
 	@$(CONTAINER_ENGINE) build -f Dockerfile -t ${PROJECT_NAME} \
       		--build-arg USERNAME=$(USER) \
       		--build-arg USER_UID=$(shell id -u) \
@@ -75,19 +80,19 @@ build-run:
       		--build-arg ROS_DISTRO=${ROS_DISTRO} \
       		--build-arg GZ_VERSION=${GZ_VERSION}  .
 
-run:
-	@if [ ! -f ${PROJECTS_DIR}/${PROJECT_NAME}/.devcontainer/bash_history ]; then touch ${PROJECTS_DIR}/${PROJECT_NAME}/.devcontainer/bash_history; fi
+run: engine_info
+	@if [ ! -d ${PROJECTS_DIR}/${PROJECT_NAME}/.devcontainer/user ]; then tar -xzf ${PROJECTS_DIR}/${PROJECT_NAME}/.devcontainer/user.tar.gz -C ${PROJECTS_DIR}/${PROJECT_NAME}/.devcontainer/; fi
 	@$(CONTAINER_ENGINE) run -ti \
 		--rm --privileged --network="host" \
 		--env="TERM=xterm-256color" \
-	    	--env="DISPLAY" --ipc=host \
+	    --env="DISPLAY" --ipc=host \
 		--hostname=${PROJECT_NAME} \
 		--add-host=${PROJECT_NAME}:127.0.0.1 \
+        --userns=keep-id  \
 		--mount source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind,consistency=cached \
 		--mount source=/dev/dri,target=/dev/dri,type=bind,consistency=cached \
-		--mount source=${PROJECTS_DIR}/${PROJECT_NAME}/.devcontainer/bash_history,target=${HOME}/.bash_history,type=bind \
 		--mount source=${HOME}/.ssh,target=${HOME}/.ssh,type=bind \
-    		--mount source=${PROJECTS_DIR}/${PROJECT_NAME},target=$(PROJECTS_DIR)/${PROJECT_NAME},type=bind \
+    	--mount source=${PROJECTS_DIR}/${PROJECT_NAME},target=$(PROJECTS_DIR)/${PROJECT_NAME},type=bind \
 		--workdir ${PROJECTS_DIR}/${PROJECT_NAME} \
 		--name ${PROJECT_NAME} ${PROJECT_NAME}
 

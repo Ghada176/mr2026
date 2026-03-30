@@ -62,27 +62,31 @@ build:  check_in_container \
 	build-ws00 \
 	build-ws01 \
 	build-ws02 \
+	merge-compile-commands
 
 build-ws00: check_in_container
 	cd ${PROJECT_ROOT}/ws00; \
 	source /opt/ros/${ROS_DISTRO}/setup.bash; \
-	colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=${BUILD_TYPE};
+	colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=${BUILD_TYPE} -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
 build-ws01: check_in_container
 	cd ${PROJECT_ROOT}/ws01; \
 	source /opt/ros/${ROS_DISTRO}/setup.bash; \
 	source ${PROJECT_ROOT}/ws00/install/setup.bash; \
-	colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=${BUILD_TYPE}
+	colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=${BUILD_TYPE} -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
 build-ws02: check_in_container
 	source /opt/ros/${ROS_DISTRO}/setup.bash; \
 	source ${PROJECT_ROOT}/ws00/install/setup.bash; \
 	source ${PROJECT_ROOT}/ws01/install/setup.bash; \
 	cd ${PROJECT_ROOT}/ws02; \
-	colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=${BUILD_TYPE}
+	colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=${BUILD_TYPE} -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
 rosdep: check_in_container
 	rosdep update; \
 	rosdep install --from-paths ./ws00/src --ignore-src -r -y; \
 	rosdep install --from-paths ./ws01/src --ignore-src -r -y; \
 	rosdep install --from-paths ./ws02/src --ignore-src -r -y
+
+merge-compile-commands:
+	python3 $(PROJECT_ROOT)/merge_compile_commands.py

@@ -1,0 +1,24 @@
+##enable named panes in tmux.conf with:
+#set -g pane-border-format "#{pane_index} #{pane_title}"
+#set -g pane-border-status bottom
+
+name: iimr
+
+windows:
+  - simulation:
+      layout: even-vertical
+      panes: 
+        - stage:
+          - printf '\033]2;%s\033\\' 'world'
+          - ros2 launch stage_ros2 stage.launch.py world:=cave
+        - wanderer:
+          - printf '\033]2;%s\033\\' 'wanderer' && sleep 2 
+          - ros2 run mr_move move_node.py --ros-args -p mode:="wanderer" -p use_sim_time:=true --remap scan:=base_scan
+        - pf_node:
+          - printf '\033]2;%s\033\\' 'pf_node'          
+          - ros2 run mr_pf pf_node --ros-args --params-file ./ws02/src/mr/mr_pf/config/particle_filter.yaml --remap /scan:=/base_scan
+        - rqt_reconfigure:
+          - printf '\033]2;%s\033\\' 'rqt_reconfigure'          
+          - ros2 run rqt_reconfigure rqt_reconfigure
+        - debugging:
+          - printf '\033]2;%s\033\\' 'debugging'          
